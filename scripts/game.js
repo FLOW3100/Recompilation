@@ -7,7 +7,7 @@ const TYPES = [
     { hp: 120, speed: 60, xp: 4, r: 28 }
 ];
 const MODES = {
-    demo: { label: "Демо", progress: 11, bossHp: 2400, finalWave: 5, heal: 3, cap: 3,
+    demo: { label: "Демо", progress: 11, bossHp: 3600, finalWave: 5, heal: 3, cap: 3,
         xp: 8, xpStep: 6, steps: [20, 30, 10, 0, 30] },
     full: { label: "Полная игра", progress: 1, bossHp: 4000, finalWave: 6, heal: 5, cap: 5,
         xp: 15, xpStep: 10, steps: [15, 20, 8, 0, 25] }
@@ -330,13 +330,13 @@ export class Game {
 
     step(dt, input) {
         this.shake = Math.max(0,this.shake-dt);
+        if (this.state === "pause" || this.state === "won") return;
+        this.meta.time += dt;
         if (this.state === "results") {
             if ((this.timer -= dt) <= 0) this.startRun();
             return;
         }
         if (this.state === "upgrade") { this.timerLock -= dt; return; }
-        if (this.state === "pause" || this.state === "won") return;
-        this.meta.time += dt;
         this.banner -= dt;
         if (this.state === "intro") {
             if ((this.timer -= dt) <= 0) this.state = "boss";
@@ -393,6 +393,7 @@ export function mountGame() {
     let storage;
     try { storage = window.localStorage; } catch {}
     let game = null, now = 0, last = 0, previousFocus;
+    let shotRequested = false;
     let buttons = [];
 
     function rect(x,y,w,h,fill,stroke) {
@@ -674,6 +675,7 @@ export function mountGame() {
     function selectMode(mode) {
         game = new Game(mode,storage);
         input.shoot = false;
+        shotRequested = false;
     }
 
     function pause() {
@@ -683,6 +685,7 @@ export function mountGame() {
             previousFocus = game.state;
             game.state = "pause";
             input.shoot = false;
+            shotRequested = false;
         }
     }
 
@@ -699,6 +702,7 @@ export function mountGame() {
         const target = buttons.find(b => input.mx >= b.x && input.mx <= b.x+b.w && input.my >= b.y && input.my <= b.y+b.h);
         if (target) { target.action(); return; }
         input.shoot = !!game && ["wave","break","boss"].includes(game.state);
+        shotRequested = input.shoot;
     });
     window.addEventListener("pointerup",() => { input.shoot = false; });
     window.addEventListener("pointercancel",() => { input.shoot = false; });
@@ -714,6 +718,7 @@ export function mountGame() {
     window.addEventListener("blur",() => {
         keys.clear();
         input.shoot = false;
+        shotRequested = false;
         if (game && ["wave","break","boss","intro"].includes(game.state)) pause();
     });
 
@@ -723,7 +728,8 @@ export function mountGame() {
         now = timestamp/1000;
         input.x = Number(keys.has("KeyD") || keys.has("ArrowRight"))-Number(keys.has("KeyA") || keys.has("ArrowLeft"));
         input.y = Number(keys.has("KeyS") || keys.has("ArrowDown"))-Number(keys.has("KeyW") || keys.has("ArrowUp"));
-        game?.step(dt,input);
+        game?.step(dt,shotRequested ? { ...input, shoot:true } : input);
+        shotRequested = false;
         canvas.style.cursor = buttons.length || !game ? "default" : "none";
         draw();
         requestAnimationFrame(frame);
