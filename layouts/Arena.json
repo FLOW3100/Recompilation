@@ -528,6 +528,5 @@
 	"ambientLight": 0.03,
 	"vpX": 0.5,
 	"vpY": 0.5,
-	"projection": "orthographic",
-	"eventSheet": "Game"
+	"projection": "orthographic"
 }

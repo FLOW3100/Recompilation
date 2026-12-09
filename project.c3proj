@@ -138,7 +138,24 @@
 	},
 	"rootFileFolders": {
 		"script": {
-			"items": [],
+			"items": [
+				{
+					"name": "main.js",
+					"type": "application/javascript",
+					"sid": 312640772312511,
+					"script-info": {
+						"purpose": "main"
+					}
+				},
+				{
+					"name": "game.js",
+					"type": "application/javascript",
+					"sid": 312640772312512,
+					"script-info": {
+						"purpose": "none"
+					}
+				}
+			],
 			"subfolders": []
 		},
 		"sound": {
@@ -184,8 +201,8 @@
 		"subfolders": []
 	},
 	"properties": {
-		"description": "Recompilation - главный игровой цикл по ГДД 1.2: волны, четыре типа паразитов, куски опыта, версии Модуля с выбором улучшений, целостность, шкала очистки, перекомпиляция.",
-		"version": "0.3.0.0",
+		"description": "Recompilation — игровой цикл по ГДД v1.3, демо и полная игра.",
+		"version": "0.4.0.0",
 		"autoIncrementVersion": false,
 		"author": "",
 		"authorEmail": "",
