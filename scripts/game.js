@@ -392,7 +392,9 @@ export function mountGame() {
     const input = { x:0,y:0,mx:WIDTH/2,my:HEIGHT/2,shoot:false };
     let storage;
     try { storage = window.localStorage; } catch {}
-    let game = null, now = 0, last = 0, previousFocus;
+    const sessions = new Map([["full", new Game("full", storage)]]);
+    let game = sessions.get("full");
+    let now = 0, last = 0, previousFocus;
     let shotRequested = false;
     let buttons = [];
 
@@ -621,8 +623,8 @@ export function mountGame() {
             for (let y=0;y<HEIGHT;y+=64) line(0,y,WIDTH,y,"#182638");
             text("RECOMPILATION",640,206,64,GREEN,"center");
             text("Антивирусный модуль · Очистка Ядра Данных",640,278,20,"#A7BFCC","center");
-            button("Демо · 5–15 минут",331,355,288,62,() => selectMode("demo"));
-            button("Полная игра",661,355,288,62,() => selectMode("full"));
+            button("Полная игра",331,355,288,62,() => selectMode("full"));
+            button("Демо · 5–15 минут",661,355,288,62,() => selectMode("demo"));
             text("WASD / стрелки — движение    •    ЛКМ — огонь    •    Esc — пауза",640,493,17,"#A7BFCC","center");
             return;
         }
@@ -653,14 +655,15 @@ export function mountGame() {
             button("Новый забег · Enter   "+Math.ceil(g.timer),470,446,340,58,() => g.startRun());
         } else if (g.state === "pause") {
             panel("Пауза");
-            button("Продолжить · Esc",470,310,340,59,() => { g.state = previousFocus; });
-            button("Сдаться",470,390,340,59,() => g.destroyModule());
+            button("Продолжить · Esc",470,280,340,55,() => { g.state = previousFocus; });
+            button("Главное меню",470,350,340,55,() => openMenu());
+            button("Сдаться",470,420,340,55,() => g.destroyModule());
         } else if (g.state === "won") {
             panel("Ядро очищено");
             const minutes = Math.floor(g.meta.time/60), seconds = Math.floor(g.meta.time%60);
             text("Очистка 100%   ·   Забегов: "+g.meta.build,640,307,23,GREEN,"center");
             text("Время игры: "+minutes+" мин "+seconds+" сек",640,359,20,"#DBE8F0","center");
-            button("В меню",365,436,255,58,() => { game = null; });
+            button("Главное меню",365,436,255,58,() => openMenu());
             button("Начать заново",660,436,255,58,() => g.restartCampaign());
         } else if (g.state !== "intro") {
             const {mx:x,my:y}=input;
@@ -672,10 +675,19 @@ export function mountGame() {
         }
     }
 
+    function openMenu() {
+        if (game.state === "pause") game.state = previousFocus;
+        game.persist();
+        game = null;
+        input.shoot = shotRequested = false;
+        keys.clear();
+    }
+
     function selectMode(mode) {
-        game = new Game(mode,storage);
-        input.shoot = false;
-        shotRequested = false;
+        if (!sessions.has(mode)) sessions.set(mode,new Game(mode,storage));
+        game = sessions.get(mode);
+        input.shoot = shotRequested = false;
+        keys.clear();
     }
 
     function pause() {

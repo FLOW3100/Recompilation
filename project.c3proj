@@ -131,9 +131,7 @@
 		"subfolders": []
 	},
 	"eventSheets": {
-		"items": [
-			"Game"
-		],
+		"items": [],
 		"subfolders": []
 	},
 	"rootFileFolders": {
@@ -201,14 +199,14 @@
 		"subfolders": []
 	},
 	"properties": {
-		"description": "Recompilation — игровой цикл по ГДД v1.3, демо и полная игра.",
-		"version": "0.4.0.0",
+		"description": "Recompilation — полная игра по ГДД v1.3.",
+		"version": "0.4.2.0",
 		"autoIncrementVersion": false,
 		"author": "",
 		"authorEmail": "",
 		"authorWebsite": "",
 		"appId": "",
-		"saveLLMContextFile": true,
+		"saveLLMContextFile": false,
 		"pixelRounding": false,
 		"fov": 0.7853981633974483,
 		"useLoaderLayout": false,

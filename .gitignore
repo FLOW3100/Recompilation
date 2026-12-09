@@ -1,1 +1,5 @@
 /output
+*.md
+*.c3p
+*.uistate.json
+**/uistate/
