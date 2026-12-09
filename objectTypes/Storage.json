@@ -1,0 +1,14 @@
+{
+	"name": "Storage",
+	"plugin-id": "LocalStorage",
+	"sid": 610000000000047,
+	"singleglobal-inst": {
+		"type": "Storage",
+		"properties": {
+			"in-memory-only": false
+		},
+		"uid": 119,
+		"sid": 610000000000048,
+		"tags": ""
+	}
+}

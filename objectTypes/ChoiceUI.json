@@ -4,7 +4,15 @@
 	"sid": 793505305565725,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
-	"instanceVariables": [],
+	"instanceVariables": [
+		{
+			"name": "Backdrop",
+			"type": "number",
+			"desc": "Фон окна поверх арены.",
+			"show": true,
+			"sid": 610000000000029
+		}
+	],
 	"behaviorTypes": [],
 	"effectTypes": [],
 	"animations": {

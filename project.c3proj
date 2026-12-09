@@ -96,6 +96,13 @@
 			"name": "Синусоида",
 			"author": "Scirra",
 			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "LocalStorage",
+			"name": "Local Storage",
+			"author": "Scirra",
+			"bundled": false
 		}
 	],
 	"uniqueId": "vdhlqtuatww",
@@ -113,7 +120,20 @@
 			"Card",
 			"ChoiceUI",
 			"BarBack",
-			"BarFill"
+			"BarFill",
+			"Archivist",
+			"BossShot",
+			"ScanLine",
+			"ArenaGrid",
+			"Reticle",
+			"BossBar",
+			"XPBar",
+			"Integrity",
+			"PurgeText",
+			"WaveText",
+			"StatusText",
+			"MenuButton",
+			"Storage"
 		],
 		"subfolders": []
 	},
@@ -131,29 +151,14 @@
 		"subfolders": []
 	},
 	"eventSheets": {
-		"items": [],
+		"items": [
+			"Game"
+		],
 		"subfolders": []
 	},
 	"rootFileFolders": {
 		"script": {
-			"items": [
-				{
-					"name": "main.js",
-					"type": "application/javascript",
-					"sid": 312640772312511,
-					"script-info": {
-						"purpose": "main"
-					}
-				},
-				{
-					"name": "game.js",
-					"type": "application/javascript",
-					"sid": 312640772312512,
-					"script-info": {
-						"purpose": "none"
-					}
-				}
-			],
+			"items": [],
 			"subfolders": []
 		},
 		"sound": {
@@ -199,8 +204,8 @@
 		"subfolders": []
 	},
 	"properties": {
-		"description": "Recompilation — полная игра по ГДД v1.3.",
-		"version": "0.4.2.0",
+		"description": "Recompilation · ГДД v1.3 · визуальный лист событий Game.",
+		"version": "0.5.0.0",
 		"autoIncrementVersion": false,
 		"author": "",
 		"authorEmail": "",

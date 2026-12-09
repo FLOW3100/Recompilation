@@ -1,0 +1,10 @@
+{
+	"name": "Integrity",
+	"plugin-id": "Text",
+	"sid": 610000000000030,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}
