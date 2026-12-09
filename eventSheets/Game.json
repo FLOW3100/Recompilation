@@ -4,7 +4,7 @@
 	"events": [
 		{
 			"eventType": "comment",
-			"text": "RECOMPILATION v0.5. Полная игра и демо. Все механики редактируются в листе Game; параметры баланса ниже."
+			"text": "RECOMPILATION v0.5. Параметры баланса полной игры и демо находятся в начале листа."
 		},
 		{
 			"eventType": "variable",
