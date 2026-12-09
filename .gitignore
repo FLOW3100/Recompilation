@@ -1,6 +1,0 @@
-/output
-*.md
-*.c3p
-!/Recompilation.c3p
-*.uistate.json
-**/uistate/
